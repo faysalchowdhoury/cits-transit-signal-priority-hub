@@ -146,3 +146,7 @@ assets/         figures (300 DPI)
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Earlier version
+
+A previous study in this repository (4-signal median BRT corridor, J2735-style messaging, packet-loss sweep) is preserved at the [`brt-study-v1`](https://github.com/faysalchowdhoury/cits-transit-signal-priority-hub/tree/brt-study-v1) tag.
