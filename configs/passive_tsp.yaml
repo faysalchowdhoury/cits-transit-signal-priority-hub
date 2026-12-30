@@ -1,0 +1,6 @@
+name: passive_tsp
+label: "Passive TSP"
+progression: bus            # offsets follow bus speed plus mean dwell
+main_green_shift_s: 5       # 5 s of split moved from cross street to main street
+active: false
+preemption: true

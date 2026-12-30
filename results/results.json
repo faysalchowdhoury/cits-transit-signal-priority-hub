@@ -1,0 +1,1805 @@
+{
+ "summary": [
+  {
+   "period": "am_peak",
+   "scenario": "no_tsp",
+   "metric": "bus_travel_time_s",
+   "mean": 488.3357117645143,
+   "ci95": 2.7228909180673924,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "am_peak",
+   "scenario": "no_tsp",
+   "metric": "bus_signal_delay_s",
+   "mean": 113.77904135338345,
+   "ci95": 2.707113781357516,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "am_peak",
+   "scenario": "no_tsp",
+   "metric": "bus_stops",
+   "mean": 4.115131578947368,
+   "ci95": 0.08574595228064565,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "am_peak",
+   "scenario": "no_tsp",
+   "metric": "cross_delay_s_per_veh",
+   "mean": 31.276217114525185,
+   "ci95": 0.5582860842695335,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "am_peak",
+   "scenario": "no_tsp",
+   "metric": "main_delay_s_per_veh",
+   "mean": 10.32138441722636,
+   "ci95": 0.1168909548375091,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "am_peak",
+   "scenario": "no_tsp",
+   "metric": "person_delay_h",
+   "mean": 156.21212083333336,
+   "ci95": 1.4079588519363195,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "am_peak",
+   "scenario": "no_tsp",
+   "metric": "ev_signal_delay_s",
+   "mean": 14.982261904761904,
+   "ci95": 4.340707522964462,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "am_peak",
+   "scenario": "no_tsp",
+   "metric": "on_time_pct",
+   "mean": 85.4254385964912,
+   "ci95": 3.765507279271051,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "am_peak",
+   "scenario": "no_tsp",
+   "metric": "early_pct",
+   "mean": 13.57330827067669,
+   "ci95": 3.389163281351045,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "am_peak",
+   "scenario": "no_tsp",
+   "metric": "late_pct",
+   "mean": 1.0012531328320802,
+   "ci95": 0.9622914171627484,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "am_peak",
+   "scenario": "no_tsp",
+   "metric": "schedule_dev_sd_s",
+   "mean": 50.99125491698966,
+   "ci95": 4.710316532852875,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "am_peak",
+   "scenario": "no_tsp",
+   "metric": "extensions",
+   "mean": 0.0,
+   "ci95": 0.0,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "am_peak",
+   "scenario": "no_tsp",
+   "metric": "truncations",
+   "mean": 0.0,
+   "ci95": 0.0,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "am_peak",
+   "scenario": "no_tsp",
+   "metric": "preemptions",
+   "mean": 36.4,
+   "ci95": 7.028177280213218,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "am_peak",
+   "scenario": "passive_tsp",
+   "metric": "bus_travel_time_s",
+   "mean": 428.5838195339379,
+   "ci95": 4.75746626609015,
+   "diff_vs_no_tsp": -59.75189223057642,
+   "diff_ci95": 4.749833162381447
+  },
+  {
+   "period": "am_peak",
+   "scenario": "passive_tsp",
+   "metric": "bus_signal_delay_s",
+   "mean": 54.02714912280702,
+   "ci95": 4.0804416870616995,
+   "diff_vs_no_tsp": -59.75189223057644,
+   "diff_ci95": 4.7498331623814485
+  },
+  {
+   "period": "am_peak",
+   "scenario": "passive_tsp",
+   "metric": "bus_stops",
+   "mean": 2.626622807017544,
+   "ci95": 0.15664951657091525,
+   "diff_vs_no_tsp": -1.4885087719298244,
+   "diff_ci95": 0.16494337501193634
+  },
+  {
+   "period": "am_peak",
+   "scenario": "passive_tsp",
+   "metric": "cross_delay_s_per_veh",
+   "mean": 50.056166493441545,
+   "ci95": 3.1345791387069606,
+   "diff_vs_no_tsp": 18.779949378916363,
+   "diff_ci95": 2.999667023657992
+  },
+  {
+   "period": "am_peak",
+   "scenario": "passive_tsp",
+   "metric": "main_delay_s_per_veh",
+   "mean": 11.640433277532413,
+   "ci95": 0.08616307755312959,
+   "diff_vs_no_tsp": 1.319048860306053,
+   "diff_ci95": 0.15464710415062222
+  },
+  {
+   "period": "am_peak",
+   "scenario": "passive_tsp",
+   "metric": "person_delay_h",
+   "mean": 197.08430833333335,
+   "ci95": 7.947567795499899,
+   "diff_vs_no_tsp": 40.8721875,
+   "diff_ci95": 7.531930882870841
+  },
+  {
+   "period": "am_peak",
+   "scenario": "passive_tsp",
+   "metric": "ev_signal_delay_s",
+   "mean": 28.71011904761905,
+   "ci95": 7.983045867525312,
+   "diff_vs_no_tsp": 13.727857142857141,
+   "diff_ci95": 9.592016218844359
+  },
+  {
+   "period": "am_peak",
+   "scenario": "passive_tsp",
+   "metric": "on_time_pct",
+   "mean": 47.810150375939855,
+   "ci95": 5.216200607949556,
+   "diff_vs_no_tsp": -37.61528822055137,
+   "diff_ci95": 6.484294109784136
+  },
+  {
+   "period": "am_peak",
+   "scenario": "passive_tsp",
+   "metric": "early_pct",
+   "mean": 52.18984962406015,
+   "ci95": 5.216200607949556,
+   "diff_vs_no_tsp": 38.616541353383454,
+   "diff_ci95": 5.962763563426541
+  },
+  {
+   "period": "am_peak",
+   "scenario": "passive_tsp",
+   "metric": "late_pct",
+   "mean": 0.0,
+   "ci95": 0.0,
+   "diff_vs_no_tsp": -1.0012531328320802,
+   "diff_ci95": 0.9622914171627484
+  },
+  {
+   "period": "am_peak",
+   "scenario": "passive_tsp",
+   "metric": "schedule_dev_sd_s",
+   "mean": 56.64266601018399,
+   "ci95": 3.251145352365148,
+   "diff_vs_no_tsp": 5.6514110931943256,
+   "diff_ci95": 4.564860316127368
+  },
+  {
+   "period": "am_peak",
+   "scenario": "passive_tsp",
+   "metric": "extensions",
+   "mean": 0.0,
+   "ci95": 0.0,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "am_peak",
+   "scenario": "passive_tsp",
+   "metric": "truncations",
+   "mean": 0.0,
+   "ci95": 0.0,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "am_peak",
+   "scenario": "passive_tsp",
+   "metric": "preemptions",
+   "mean": 36.4,
+   "ci95": 7.028177280213218,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "am_peak",
+   "scenario": "active_tsp",
+   "metric": "bus_travel_time_s",
+   "mean": 466.92991602516594,
+   "ci95": 2.859861202917275,
+   "diff_vs_no_tsp": -21.40579573934837,
+   "diff_ci95": 2.742213355496469
+  },
+  {
+   "period": "am_peak",
+   "scenario": "active_tsp",
+   "metric": "bus_signal_delay_s",
+   "mean": 92.3732456140351,
+   "ci95": 2.910698131217895,
+   "diff_vs_no_tsp": -21.40579573934837,
+   "diff_ci95": 2.742213355496465
+  },
+  {
+   "period": "am_peak",
+   "scenario": "active_tsp",
+   "metric": "bus_stops",
+   "mean": 3.905582706766917,
+   "ci95": 0.11065946326045943,
+   "diff_vs_no_tsp": -0.20954887218045112,
+   "diff_ci95": 0.12173357906073407
+  },
+  {
+   "period": "am_peak",
+   "scenario": "active_tsp",
+   "metric": "cross_delay_s_per_veh",
+   "mean": 34.73344868092299,
+   "ci95": 0.8907473814847506,
+   "diff_vs_no_tsp": 3.4572315663978115,
+   "diff_ci95": 0.5254730544085157
+  },
+  {
+   "period": "am_peak",
+   "scenario": "active_tsp",
+   "metric": "main_delay_s_per_veh",
+   "mean": 9.679443187517546,
+   "ci95": 0.11297086697633316,
+   "diff_vs_no_tsp": -0.6419412297088132,
+   "diff_ci95": 0.028174683509445145
+  },
+  {
+   "period": "am_peak",
+   "scenario": "active_tsp",
+   "metric": "person_delay_h",
+   "mean": 156.59856527777777,
+   "ci95": 2.334826771683068,
+   "diff_vs_no_tsp": 0.38644444444444304,
+   "diff_ci95": 1.4784741699034638
+  },
+  {
+   "period": "am_peak",
+   "scenario": "active_tsp",
+   "metric": "ev_signal_delay_s",
+   "mean": 13.742619047619048,
+   "ci95": 3.9139332174837076,
+   "diff_vs_no_tsp": -1.2396428571428573,
+   "diff_ci95": 1.3964913501742546
+  },
+  {
+   "period": "am_peak",
+   "scenario": "active_tsp",
+   "metric": "on_time_pct",
+   "mean": 74.81641604010025,
+   "ci95": 5.283672420641379,
+   "diff_vs_no_tsp": -10.609022556390975,
+   "diff_ci95": 2.6757790080759536
+  },
+  {
+   "period": "am_peak",
+   "scenario": "active_tsp",
+   "metric": "early_pct",
+   "mean": 24.68233082706767,
+   "ci95": 5.224173730139205,
+   "diff_vs_no_tsp": 11.109022556390977,
+   "diff_ci95": 2.848602994622814
+  },
+  {
+   "period": "am_peak",
+   "scenario": "active_tsp",
+   "metric": "late_pct",
+   "mean": 0.5012531328320802,
+   "ci95": 0.7230579959429781,
+   "diff_vs_no_tsp": -0.5,
+   "diff_ci95": 0.7202506964866285
+  },
+  {
+   "period": "am_peak",
+   "scenario": "active_tsp",
+   "metric": "schedule_dev_sd_s",
+   "mean": 49.751132109207944,
+   "ci95": 4.034301347309716,
+   "diff_vs_no_tsp": -1.2401228077817208,
+   "diff_ci95": 1.9994171906349265
+  },
+  {
+   "period": "am_peak",
+   "scenario": "active_tsp",
+   "metric": "extensions",
+   "mean": 13.8,
+   "ci95": 1.6183840647549121,
+   "diff_vs_no_tsp": 13.8,
+   "diff_ci95": 1.6183840647549121
+  },
+  {
+   "period": "am_peak",
+   "scenario": "active_tsp",
+   "metric": "truncations",
+   "mean": 72.75,
+   "ci95": 2.5174453361284206,
+   "diff_vs_no_tsp": 72.75,
+   "diff_ci95": 2.5174453361284206
+  },
+  {
+   "period": "am_peak",
+   "scenario": "active_tsp",
+   "metric": "preemptions",
+   "mean": 36.4,
+   "ci95": 7.028177280213218,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "midday",
+   "scenario": "no_tsp",
+   "metric": "bus_travel_time_s",
+   "mean": 489.10933415299075,
+   "ci95": 4.103112254417228,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "midday",
+   "scenario": "no_tsp",
+   "metric": "bus_signal_delay_s",
+   "mean": 144.89000582750583,
+   "ci95": 4.117651338123567,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "midday",
+   "scenario": "no_tsp",
+   "metric": "bus_stops",
+   "mean": 4.943006993006994,
+   "ci95": 0.10277050695224715,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "midday",
+   "scenario": "no_tsp",
+   "metric": "cross_delay_s_per_veh",
+   "mean": 27.266900925137215,
+   "ci95": 0.39689181587696987,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "midday",
+   "scenario": "no_tsp",
+   "metric": "main_delay_s_per_veh",
+   "mean": 14.8812112024166,
+   "ci95": 0.34925094807073814,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "midday",
+   "scenario": "no_tsp",
+   "metric": "person_delay_h",
+   "mean": 130.19889444444442,
+   "ci95": 1.9209370931584167,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "midday",
+   "scenario": "no_tsp",
+   "metric": "ev_signal_delay_s",
+   "mean": 29.39297619047619,
+   "ci95": 8.79160421808639,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "midday",
+   "scenario": "no_tsp",
+   "metric": "on_time_pct",
+   "mean": 84.90675990675992,
+   "ci95": 5.679437237713544,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "midday",
+   "scenario": "no_tsp",
+   "metric": "early_pct",
+   "mean": 14.25990675990676,
+   "ci95": 5.611709122029981,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "midday",
+   "scenario": "no_tsp",
+   "metric": "late_pct",
+   "mean": 0.8333333333333333,
+   "ci95": 1.200417827477714,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "midday",
+   "scenario": "no_tsp",
+   "metric": "schedule_dev_sd_s",
+   "mean": 47.86649689212861,
+   "ci95": 5.7238375188817825,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "midday",
+   "scenario": "no_tsp",
+   "metric": "extensions",
+   "mean": 0.0,
+   "ci95": 0.0,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "midday",
+   "scenario": "no_tsp",
+   "metric": "truncations",
+   "mean": 0.0,
+   "ci95": 0.0,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "midday",
+   "scenario": "no_tsp",
+   "metric": "preemptions",
+   "mean": 32.4,
+   "ci95": 9.677958815239588,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "midday",
+   "scenario": "passive_tsp",
+   "metric": "bus_travel_time_s",
+   "mean": 401.58380967746626,
+   "ci95": 4.4731305590864014,
+   "diff_vs_no_tsp": -87.52552447552448,
+   "diff_ci95": 5.6535566384501115
+  },
+  {
+   "period": "midday",
+   "scenario": "passive_tsp",
+   "metric": "bus_signal_delay_s",
+   "mean": 57.364481351981354,
+   "ci95": 3.240017128810662,
+   "diff_vs_no_tsp": -87.52552447552448,
+   "diff_ci95": 5.6535566384501115
+  },
+  {
+   "period": "midday",
+   "scenario": "passive_tsp",
+   "metric": "bus_stops",
+   "mean": 3.2360431235431237,
+   "ci95": 0.16810041842677206,
+   "diff_vs_no_tsp": -1.7069638694638691,
+   "diff_ci95": 0.20251308698455864
+  },
+  {
+   "period": "midday",
+   "scenario": "passive_tsp",
+   "metric": "cross_delay_s_per_veh",
+   "mean": 32.457022103994746,
+   "ci95": 0.39109259061112506,
+   "diff_vs_no_tsp": 5.190121178857529,
+   "diff_ci95": 0.2919609105799505
+  },
+  {
+   "period": "midday",
+   "scenario": "passive_tsp",
+   "metric": "main_delay_s_per_veh",
+   "mean": 14.108126052661031,
+   "ci95": 0.22416166947188704,
+   "diff_vs_no_tsp": -0.7730851497555684,
+   "diff_ci95": 0.2070714375848692
+  },
+  {
+   "period": "midday",
+   "scenario": "passive_tsp",
+   "metric": "person_delay_h",
+   "mean": 125.87805555555558,
+   "ci95": 1.1483589960921585,
+   "diff_vs_no_tsp": -4.320838888888889,
+   "diff_ci95": 1.3315293168417743
+  },
+  {
+   "period": "midday",
+   "scenario": "passive_tsp",
+   "metric": "ev_signal_delay_s",
+   "mean": 21.07952380952381,
+   "ci95": 5.532979601647002,
+   "diff_vs_no_tsp": -8.31345238095238,
+   "diff_ci95": 7.317080869444764
+  },
+  {
+   "period": "midday",
+   "scenario": "passive_tsp",
+   "metric": "on_time_pct",
+   "mean": 31.64918414918415,
+   "ci95": 8.268552651375245,
+   "diff_vs_no_tsp": -53.25757575757575,
+   "diff_ci95": 7.610278949780872
+  },
+  {
+   "period": "midday",
+   "scenario": "passive_tsp",
+   "metric": "early_pct",
+   "mean": 68.35081585081585,
+   "ci95": 8.268552651375245,
+   "diff_vs_no_tsp": 54.090909090909086,
+   "diff_ci95": 7.516944452626431
+  },
+  {
+   "period": "midday",
+   "scenario": "passive_tsp",
+   "metric": "late_pct",
+   "mean": 0.0,
+   "ci95": 0.0,
+   "diff_vs_no_tsp": -0.8333333333333333,
+   "diff_ci95": 1.200417827477714
+  },
+  {
+   "period": "midday",
+   "scenario": "passive_tsp",
+   "metric": "schedule_dev_sd_s",
+   "mean": 55.98823780461602,
+   "ci95": 6.091483665905888,
+   "diff_vs_no_tsp": 8.121740912487411,
+   "diff_ci95": 6.150021157027394
+  },
+  {
+   "period": "midday",
+   "scenario": "passive_tsp",
+   "metric": "extensions",
+   "mean": 0.0,
+   "ci95": 0.0,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "midday",
+   "scenario": "passive_tsp",
+   "metric": "truncations",
+   "mean": 0.0,
+   "ci95": 0.0,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "midday",
+   "scenario": "passive_tsp",
+   "metric": "preemptions",
+   "mean": 32.4,
+   "ci95": 9.677958815239588,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "midday",
+   "scenario": "active_tsp",
+   "metric": "bus_travel_time_s",
+   "mean": 452.69794137909787,
+   "ci95": 4.85851217799334,
+   "diff_vs_no_tsp": -36.411392773892786,
+   "diff_ci95": 3.4268127626192344
+  },
+  {
+   "period": "midday",
+   "scenario": "active_tsp",
+   "metric": "bus_signal_delay_s",
+   "mean": 108.47861305361305,
+   "ci95": 4.880059990163989,
+   "diff_vs_no_tsp": -36.41139277389278,
+   "diff_ci95": 3.426812762619239
+  },
+  {
+   "period": "midday",
+   "scenario": "active_tsp",
+   "metric": "bus_stops",
+   "mean": 4.370949883449883,
+   "ci95": 0.1593165340927926,
+   "diff_vs_no_tsp": -0.5720571095571095,
+   "diff_ci95": 0.13312524851313245
+  },
+  {
+   "period": "midday",
+   "scenario": "active_tsp",
+   "metric": "cross_delay_s_per_veh",
+   "mean": 28.79892954140688,
+   "ci95": 0.36172900881756126,
+   "diff_vs_no_tsp": 1.53202861626966,
+   "diff_ci95": 0.115137042624643
+  },
+  {
+   "period": "midday",
+   "scenario": "active_tsp",
+   "metric": "main_delay_s_per_veh",
+   "mean": 13.704184259507553,
+   "ci95": 0.29181495723340667,
+   "diff_vs_no_tsp": -1.1770269429090436,
+   "diff_ci95": 0.09686674741551952
+  },
+  {
+   "period": "midday",
+   "scenario": "active_tsp",
+   "metric": "person_delay_h",
+   "mean": 123.56951944444442,
+   "ci95": 1.573864160328067,
+   "diff_vs_no_tsp": -6.6293750000000005,
+   "diff_ci95": 0.674145399187998
+  },
+  {
+   "period": "midday",
+   "scenario": "active_tsp",
+   "metric": "ev_signal_delay_s",
+   "mean": 25.66035714285714,
+   "ci95": 8.462646692909933,
+   "diff_vs_no_tsp": -3.7326190476190475,
+   "diff_ci95": 2.030183659095413
+  },
+  {
+   "period": "midday",
+   "scenario": "active_tsp",
+   "metric": "on_time_pct",
+   "mean": 70.19813519813519,
+   "ci95": 8.684119804521126,
+   "diff_vs_no_tsp": -14.708624708624711,
+   "diff_ci95": 5.48851795902765
+  },
+  {
+   "period": "midday",
+   "scenario": "active_tsp",
+   "metric": "early_pct",
+   "mean": 29.801864801864802,
+   "ci95": 8.684119804521124,
+   "diff_vs_no_tsp": 15.541958041958043,
+   "diff_ci95": 5.395833146804914
+  },
+  {
+   "period": "midday",
+   "scenario": "active_tsp",
+   "metric": "late_pct",
+   "mean": 0.0,
+   "ci95": 0.0,
+   "diff_vs_no_tsp": -0.8333333333333333,
+   "diff_ci95": 1.200417827477714
+  },
+  {
+   "period": "midday",
+   "scenario": "active_tsp",
+   "metric": "schedule_dev_sd_s",
+   "mean": 48.65959778761909,
+   "ci95": 6.516238267557131,
+   "diff_vs_no_tsp": 0.7931008954904858,
+   "diff_ci95": 4.700008097089986
+  },
+  {
+   "period": "midday",
+   "scenario": "active_tsp",
+   "metric": "extensions",
+   "mean": 9.5,
+   "ci95": 1.1810549800028252,
+   "diff_vs_no_tsp": 9.5,
+   "diff_ci95": 1.1810549800028252
+  },
+  {
+   "period": "midday",
+   "scenario": "active_tsp",
+   "metric": "truncations",
+   "mean": 60.35,
+   "ci95": 2.564627441369665,
+   "diff_vs_no_tsp": 60.35,
+   "diff_ci95": 2.564627441369665
+  },
+  {
+   "period": "midday",
+   "scenario": "active_tsp",
+   "metric": "preemptions",
+   "mean": 32.4,
+   "ci95": 9.677958815239588,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "pm_peak",
+   "scenario": "no_tsp",
+   "metric": "bus_travel_time_s",
+   "mean": 484.6841835304028,
+   "ci95": 3.962552890626171,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "pm_peak",
+   "scenario": "no_tsp",
+   "metric": "bus_signal_delay_s",
+   "mean": 140.68667293233085,
+   "ci95": 4.095860645977908,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "pm_peak",
+   "scenario": "no_tsp",
+   "metric": "bus_stops",
+   "mean": 5.222550125313283,
+   "ci95": 0.13841255954766182,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "pm_peak",
+   "scenario": "no_tsp",
+   "metric": "cross_delay_s_per_veh",
+   "mean": 34.247755432098344,
+   "ci95": 1.4172266206561288,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "pm_peak",
+   "scenario": "no_tsp",
+   "metric": "main_delay_s_per_veh",
+   "mean": 13.115012534852397,
+   "ci95": 0.30118517882650525,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "pm_peak",
+   "scenario": "no_tsp",
+   "metric": "person_delay_h",
+   "mean": 192.3960152777778,
+   "ci95": 2.5029533054051742,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "pm_peak",
+   "scenario": "no_tsp",
+   "metric": "ev_signal_delay_s",
+   "mean": 39.96217627401838,
+   "ci95": 8.070790846578758,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "pm_peak",
+   "scenario": "no_tsp",
+   "metric": "on_time_pct",
+   "mean": 83.2280701754386,
+   "ci95": 4.055901530585065,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "pm_peak",
+   "scenario": "no_tsp",
+   "metric": "early_pct",
+   "mean": 14.270676691729324,
+   "ci95": 4.207704105088893,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "pm_peak",
+   "scenario": "no_tsp",
+   "metric": "late_pct",
+   "mean": 2.50125313283208,
+   "ci95": 1.4213726650133067,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "pm_peak",
+   "scenario": "no_tsp",
+   "metric": "schedule_dev_sd_s",
+   "mean": 52.13006574879396,
+   "ci95": 4.132110863236624,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "pm_peak",
+   "scenario": "no_tsp",
+   "metric": "extensions",
+   "mean": 0.0,
+   "ci95": 0.0,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "pm_peak",
+   "scenario": "no_tsp",
+   "metric": "truncations",
+   "mean": 0.0,
+   "ci95": 0.0,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "pm_peak",
+   "scenario": "no_tsp",
+   "metric": "preemptions",
+   "mean": 42.4,
+   "ci95": 10.93938335835492,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "pm_peak",
+   "scenario": "passive_tsp",
+   "metric": "bus_travel_time_s",
+   "mean": 404.38024242764584,
+   "ci95": 3.552366231789028,
+   "diff_vs_no_tsp": -80.3039411027569,
+   "diff_ci95": 3.879787180102452
+  },
+  {
+   "period": "pm_peak",
+   "scenario": "passive_tsp",
+   "metric": "bus_signal_delay_s",
+   "mean": 60.38273182957395,
+   "ci95": 3.92191329316255,
+   "diff_vs_no_tsp": -80.30394110275691,
+   "diff_ci95": 3.879787180102453
+  },
+  {
+   "period": "pm_peak",
+   "scenario": "passive_tsp",
+   "metric": "bus_stops",
+   "mean": 3.390206766917293,
+   "ci95": 0.18134323499563024,
+   "diff_vs_no_tsp": -1.83234335839599,
+   "diff_ci95": 0.18426956724043247
+  },
+  {
+   "period": "pm_peak",
+   "scenario": "passive_tsp",
+   "metric": "cross_delay_s_per_veh",
+   "mean": 66.76666911552833,
+   "ci95": 7.088649265182641,
+   "diff_vs_no_tsp": 32.51891368342999,
+   "diff_ci95": 6.1804486846523385
+  },
+  {
+   "period": "pm_peak",
+   "scenario": "passive_tsp",
+   "metric": "main_delay_s_per_veh",
+   "mean": 14.202950846334351,
+   "ci95": 0.16736001635683595,
+   "diff_vs_no_tsp": 1.087938311481954,
+   "diff_ci95": 0.16795207676519347
+  },
+  {
+   "period": "pm_peak",
+   "scenario": "passive_tsp",
+   "metric": "person_delay_h",
+   "mean": 264.8139083333333,
+   "ci95": 16.847236588854177,
+   "diff_vs_no_tsp": 72.41789305555555,
+   "diff_ci95": 15.65628563506281
+  },
+  {
+   "period": "pm_peak",
+   "scenario": "passive_tsp",
+   "metric": "ev_signal_delay_s",
+   "mean": 43.88393901420218,
+   "ci95": 6.616783869555498,
+   "diff_vs_no_tsp": 3.9217627401837922,
+   "diff_ci95": 11.754105737782023
+  },
+  {
+   "period": "pm_peak",
+   "scenario": "passive_tsp",
+   "metric": "on_time_pct",
+   "mean": 35.024436090225564,
+   "ci95": 4.410234484047817,
+   "diff_vs_no_tsp": -48.20363408521303,
+   "diff_ci95": 4.213871140650609
+  },
+  {
+   "period": "pm_peak",
+   "scenario": "passive_tsp",
+   "metric": "early_pct",
+   "mean": 64.72556390977444,
+   "ci95": 4.631451750925124,
+   "diff_vs_no_tsp": 50.454887218045116,
+   "diff_ci95": 4.0158611476242685
+  },
+  {
+   "period": "pm_peak",
+   "scenario": "passive_tsp",
+   "metric": "late_pct",
+   "mean": 0.25,
+   "ci95": 0.52325,
+   "diff_vs_no_tsp": -2.25125313283208,
+   "diff_ci95": 1.1956728233429565
+  },
+  {
+   "period": "pm_peak",
+   "scenario": "passive_tsp",
+   "metric": "schedule_dev_sd_s",
+   "mean": 57.637907490797794,
+   "ci95": 4.541735391110667,
+   "diff_vs_no_tsp": 5.507841742003839,
+   "diff_ci95": 3.481077396062063
+  },
+  {
+   "period": "pm_peak",
+   "scenario": "passive_tsp",
+   "metric": "extensions",
+   "mean": 0.0,
+   "ci95": 0.0,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "pm_peak",
+   "scenario": "passive_tsp",
+   "metric": "truncations",
+   "mean": 0.0,
+   "ci95": 0.0,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "pm_peak",
+   "scenario": "passive_tsp",
+   "metric": "preemptions",
+   "mean": 42.4,
+   "ci95": 10.93938335835492,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  },
+  {
+   "period": "pm_peak",
+   "scenario": "active_tsp",
+   "metric": "bus_travel_time_s",
+   "mean": 450.62451561060317,
+   "ci95": 4.572017333012942,
+   "diff_vs_no_tsp": -34.059667919799494,
+   "diff_ci95": 4.317859372754564
+  },
+  {
+   "period": "pm_peak",
+   "scenario": "active_tsp",
+   "metric": "bus_signal_delay_s",
+   "mean": 106.62700501253133,
+   "ci95": 4.258171455091949,
+   "diff_vs_no_tsp": -34.0596679197995,
+   "diff_ci95": 4.317859372754553
+  },
+  {
+   "period": "pm_peak",
+   "scenario": "active_tsp",
+   "metric": "bus_stops",
+   "mean": 4.626835839598998,
+   "ci95": 0.16294205194909903,
+   "diff_vs_no_tsp": -0.5957142857142859,
+   "diff_ci95": 0.16503355205388057
+  },
+  {
+   "period": "pm_peak",
+   "scenario": "active_tsp",
+   "metric": "cross_delay_s_per_veh",
+   "mean": 41.93085591231118,
+   "ci95": 2.628815912587689,
+   "diff_vs_no_tsp": 7.683100480212829,
+   "diff_ci95": 1.457117577341424
+  },
+  {
+   "period": "pm_peak",
+   "scenario": "active_tsp",
+   "metric": "main_delay_s_per_veh",
+   "mean": 11.77285520190626,
+   "ci95": 0.2502194222351211,
+   "diff_vs_no_tsp": -1.3421573329461367,
+   "diff_ci95": 0.08840266522435825
+  },
+  {
+   "period": "pm_peak",
+   "scenario": "active_tsp",
+   "metric": "person_delay_h",
+   "mean": 196.91931944444448,
+   "ci95": 5.533109841683902,
+   "diff_vs_no_tsp": 4.523304166666662,
+   "diff_ci95": 3.775597533956315
+  },
+  {
+   "period": "pm_peak",
+   "scenario": "active_tsp",
+   "metric": "ev_signal_delay_s",
+   "mean": 30.998036758563074,
+   "ci95": 5.615906323396788,
+   "diff_vs_no_tsp": -8.964139515455305,
+   "diff_ci95": 4.416190151427366
+  },
+  {
+   "period": "pm_peak",
+   "scenario": "active_tsp",
+   "metric": "on_time_pct",
+   "mean": 66.39661654135338,
+   "ci95": 4.527149288404299,
+   "diff_vs_no_tsp": -16.831453634085214,
+   "diff_ci95": 3.942580467494455
+  },
+  {
+   "period": "pm_peak",
+   "scenario": "active_tsp",
+   "metric": "early_pct",
+   "mean": 33.35338345864661,
+   "ci95": 4.5395890735103706,
+   "diff_vs_no_tsp": 19.082706766917294,
+   "diff_ci95": 4.230930672054041
+  },
+  {
+   "period": "pm_peak",
+   "scenario": "active_tsp",
+   "metric": "late_pct",
+   "mean": 0.25,
+   "ci95": 0.52325,
+   "diff_vs_no_tsp": -2.25125313283208,
+   "diff_ci95": 1.1956728233429565
+  },
+  {
+   "period": "pm_peak",
+   "scenario": "active_tsp",
+   "metric": "schedule_dev_sd_s",
+   "mean": 54.63400863850656,
+   "ci95": 5.374220540268746,
+   "diff_vs_no_tsp": 2.503942889712597,
+   "diff_ci95": 3.956946104582331
+  },
+  {
+   "period": "pm_peak",
+   "scenario": "active_tsp",
+   "metric": "extensions",
+   "mean": 15.95,
+   "ci95": 1.754253665380238,
+   "diff_vs_no_tsp": 15.95,
+   "diff_ci95": 1.754253665380238
+  },
+  {
+   "period": "pm_peak",
+   "scenario": "active_tsp",
+   "metric": "truncations",
+   "mean": 84.25,
+   "ci95": 2.6556107562697866,
+   "diff_vs_no_tsp": 84.25,
+   "diff_ci95": 2.6556107562697866
+  },
+  {
+   "period": "pm_peak",
+   "scenario": "active_tsp",
+   "metric": "preemptions",
+   "mean": 42.4,
+   "ci95": 10.93938335835492,
+   "diff_vs_no_tsp": 0.0,
+   "diff_ci95": 0.0
+  }
+ ],
+ "sweep": [
+  {
+   "label": "Ext 5 s",
+   "family": "extension",
+   "bus_time_saved_s": 1.3112242143821051,
+   "saved_ci95": 0.5396849458800276,
+   "cross_delay_added_s": 0.05151275867493978,
+   "added_ci95": 0.01684095871469021,
+   "main_delay_added_s": -0.013387720745695681
+  },
+  {
+   "label": "Ext 10 s",
+   "family": "extension",
+   "bus_time_saved_s": 8.60206008903377,
+   "saved_ci95": 1.175436858044736,
+   "cross_delay_added_s": 0.21101626690377523,
+   "added_ci95": 0.05432550679307464,
+   "main_delay_added_s": -0.08304558760976546
+  },
+  {
+   "label": "Ext 15 s",
+   "family": "extension",
+   "bus_time_saved_s": 17.834974951948638,
+   "saved_ci95": 2.0863275218689816,
+   "cross_delay_added_s": 0.6239959604712335,
+   "added_ci95": 0.10931999089009707,
+   "main_delay_added_s": -0.21133284751491646
+  },
+  {
+   "label": "Trunc 5 s",
+   "family": "truncation",
+   "bus_time_saved_s": 10.005546062125012,
+   "saved_ci95": 0.7733200240781507,
+   "cross_delay_added_s": 2.211165029634807,
+   "added_ci95": 0.27421113279970455,
+   "main_delay_added_s": -0.5381537649794922
+  },
+  {
+   "label": "Trunc 10 s",
+   "family": "truncation",
+   "bus_time_saved_s": 21.640348613374933,
+   "saved_ci95": 1.4987222095935764,
+   "cross_delay_added_s": 4.544838147585756,
+   "added_ci95": 0.5174698363384267,
+   "main_delay_added_s": -1.0793809613925875
+  },
+  {
+   "label": "Trunc 15 s",
+   "family": "truncation",
+   "bus_time_saved_s": 38.749657885973676,
+   "saved_ci95": 2.2331191342152956,
+   "cross_delay_added_s": 9.815693411687478,
+   "added_ci95": 1.294834712874386,
+   "main_delay_added_s": -1.5243064805896274
+  },
+  {
+   "label": "Both 5 s",
+   "family": "both",
+   "bus_time_saved_s": 10.421255980861243,
+   "saved_ci95": 1.0020494527068624,
+   "cross_delay_added_s": 2.1156482782332127,
+   "added_ci95": 0.2774525014168708,
+   "main_delay_added_s": -0.5304450875500362
+  },
+  {
+   "label": "Both 10 s",
+   "family": "both",
+   "bus_time_saved_s": 30.625618811013556,
+   "saved_ci95": 2.0289393123966293,
+   "cross_delay_added_s": 4.224120220960101,
+   "added_ci95": 0.5624446725308774,
+   "main_delay_added_s": -1.0537085018546646
+  },
+  {
+   "label": "Both 15 s",
+   "family": "both",
+   "bus_time_saved_s": 61.98080388909337,
+   "saved_ci95": 2.766697533875343,
+   "cross_delay_added_s": 7.542601270804601,
+   "added_ci95": 1.0310182612417584,
+   "main_delay_added_s": -1.4613341224547518
+  },
+  {
+   "label": "Late-only 10 s",
+   "family": "conditional",
+   "bus_time_saved_s": 14.89704275256907,
+   "saved_ci95": 1.53810558345614,
+   "cross_delay_added_s": 2.312673302064007,
+   "added_ci95": 0.29785946879643804,
+   "main_delay_added_s": -0.6038854052179917
+  },
+  {
+   "label": "Late-only 15 s",
+   "family": "conditional",
+   "bus_time_saved_s": 29.85904731233678,
+   "saved_ci95": 2.5732633206977686,
+   "cross_delay_added_s": 3.815264152283541,
+   "added_ci95": 0.544735216463698,
+   "main_delay_added_s": -0.7813043746505908
+  },
+  {
+   "label": "No lockout 10 s",
+   "family": "no_lockout",
+   "bus_time_saved_s": 36.42545978874926,
+   "saved_ci95": 2.557676914817918,
+   "cross_delay_added_s": 5.313748795915639,
+   "added_ci95": 0.6220666333310784,
+   "main_delay_added_s": -1.2658161482474513
+  },
+  {
+   "label": "No lockout 15 s",
+   "family": "no_lockout",
+   "bus_time_saved_s": 76.64196845552107,
+   "saved_ci95": 2.4431578863530885,
+   "cross_delay_added_s": 11.125799650718665,
+   "added_ci95": 1.5421568730891104,
+   "main_delay_added_s": -1.7793895522340932
+  },
+  {
+   "label": "Offsets only",
+   "family": "passive",
+   "bus_time_saved_s": 63.34018237610344,
+   "saved_ci95": 3.51782144948275,
+   "cross_delay_added_s": -0.03246992424097608,
+   "added_ci95": 0.28838782229140725,
+   "main_delay_added_s": 2.190212065711816
+  },
+  {
+   "label": "Split only",
+   "family": "passive",
+   "bus_time_saved_s": 14.673689117899645,
+   "saved_ci95": 1.238666660248301,
+   "cross_delay_added_s": 18.61018721475154,
+   "added_ci95": 2.5148223566106664,
+   "main_delay_added_s": -3.002494251726681
+  },
+  {
+   "label": "Offsets + split",
+   "family": "passive",
+   "bus_time_saved_s": 75.8604526029526,
+   "saved_ci95": 3.342084656990032,
+   "cross_delay_added_s": 18.829661413734627,
+   "added_ci95": 2.7633481477922244,
+   "main_delay_added_s": 0.5446340073441462
+  }
+ ],
+ "preemption": [
+  {
+   "period": "am_peak",
+   "seed": 1,
+   "ev_delay_preemption_s": 8.0,
+   "ev_delay_none_s": 115.5,
+   "cross_delay_preemption_s": 31.496004824363034,
+   "cross_delay_none_s": 29.594904266546056
+  },
+  {
+   "period": "am_peak",
+   "seed": 2,
+   "ev_delay_preemption_s": 22.833333333333332,
+   "ev_delay_none_s": 130.0,
+   "cross_delay_preemption_s": 33.791985316610585,
+   "cross_delay_none_s": 29.81095136127256
+  },
+  {
+   "period": "am_peak",
+   "seed": 3,
+   "ev_delay_preemption_s": 30.8,
+   "ev_delay_none_s": 164.8,
+   "cross_delay_preemption_s": 30.93683099653249,
+   "cross_delay_none_s": 28.810191466907884
+  },
+  {
+   "period": "am_peak",
+   "seed": 4,
+   "ev_delay_preemption_s": 26.833333333333332,
+   "ev_delay_none_s": 131.5,
+   "cross_delay_preemption_s": 31.131172372008482,
+   "cross_delay_none_s": 29.589972735534687
+  },
+  {
+   "period": "am_peak",
+   "seed": 5,
+   "ev_delay_preemption_s": 6.428571428571429,
+   "ev_delay_none_s": 104.57142857142857,
+   "cross_delay_preemption_s": 32.56724877450981,
+   "cross_delay_none_s": 28.734375
+  },
+  {
+   "period": "am_peak",
+   "seed": 6,
+   "ev_delay_preemption_s": 5.0,
+   "ev_delay_none_s": 5.0,
+   "cross_delay_preemption_s": 29.438375134636097,
+   "cross_delay_none_s": 28.794276042468073
+  },
+  {
+   "period": "am_peak",
+   "seed": 7,
+   "ev_delay_preemption_s": 23.75,
+   "ev_delay_none_s": 142.5,
+   "cross_delay_preemption_s": 31.44756412202155,
+   "cross_delay_none_s": 29.466686902413112
+  },
+  {
+   "period": "am_peak",
+   "seed": 8,
+   "ev_delay_preemption_s": 10.25,
+   "ev_delay_none_s": 161.25,
+   "cross_delay_preemption_s": 32.03191650279837,
+   "cross_delay_none_s": 30.278626531538347
+  },
+  {
+   "period": "am_peak",
+   "seed": 9,
+   "ev_delay_preemption_s": 20.0,
+   "ev_delay_none_s": 147.0,
+   "cross_delay_preemption_s": 30.793589940193222,
+   "cross_delay_none_s": 28.542401472166844
+  },
+  {
+   "period": "am_peak",
+   "seed": 10,
+   "ev_delay_preemption_s": 18.0,
+   "ev_delay_none_s": 212.0,
+   "cross_delay_preemption_s": 29.392216479173,
+   "cross_delay_none_s": 29.152021891152327
+  },
+  {
+   "period": "am_peak",
+   "seed": 11,
+   "ev_delay_preemption_s": 27.5,
+   "ev_delay_none_s": 182.5,
+   "cross_delay_preemption_s": 32.375813531103375,
+   "cross_delay_none_s": 29.153170879370364
+  },
+  {
+   "period": "am_peak",
+   "seed": 12,
+   "ev_delay_preemption_s": 18.0,
+   "ev_delay_none_s": 142.0,
+   "cross_delay_preemption_s": 32.59772209567198,
+   "cross_delay_none_s": 28.12756264236902
+  },
+  {
+   "period": "am_peak",
+   "seed": 13,
+   "ev_delay_preemption_s": 21.0,
+   "ev_delay_none_s": 170.75,
+   "cross_delay_preemption_s": 32.52771120431396,
+   "cross_delay_none_s": 30.53490113840623
+  },
+  {
+   "period": "am_peak",
+   "seed": 14,
+   "ev_delay_preemption_s": 8.0,
+   "ev_delay_none_s": 137.33333333333334,
+   "cross_delay_preemption_s": 30.66596543951916,
+   "cross_delay_none_s": 29.96799398948159
+  },
+  {
+   "period": "am_peak",
+   "seed": 15,
+   "ev_delay_preemption_s": 0.0,
+   "ev_delay_none_s": 0.0,
+   "cross_delay_preemption_s": 29.726932294787296,
+   "cross_delay_none_s": 29.72393648891552
+  },
+  {
+   "period": "am_peak",
+   "seed": 16,
+   "ev_delay_preemption_s": 16.25,
+   "ev_delay_none_s": 98.75,
+   "cross_delay_preemption_s": 31.964909638554218,
+   "cross_delay_none_s": 29.476656626506024
+  },
+  {
+   "period": "am_peak",
+   "seed": 17,
+   "ev_delay_preemption_s": 12.0,
+   "ev_delay_none_s": 133.0,
+   "cross_delay_preemption_s": 30.12863070539419,
+   "cross_delay_none_s": 29.759643460888274
+  },
+  {
+   "period": "am_peak",
+   "seed": 18,
+   "ev_delay_preemption_s": 4.0,
+   "ev_delay_none_s": 123.0,
+   "cross_delay_preemption_s": 31.102866779089375,
+   "cross_delay_none_s": 29.404875057488887
+  },
+  {
+   "period": "am_peak",
+   "seed": 19,
+   "ev_delay_preemption_s": 1.0,
+   "ev_delay_none_s": 153.5,
+   "cross_delay_preemption_s": 29.889721627408992,
+   "cross_delay_none_s": 28.947384521260325
+  },
+  {
+   "period": "am_peak",
+   "seed": 20,
+   "ev_delay_preemption_s": 20.0,
+   "ev_delay_none_s": 149.4,
+   "cross_delay_preemption_s": 31.517164511814535,
+   "cross_delay_none_s": 30.235844850646455
+  },
+  {
+   "period": "midday",
+   "seed": 1,
+   "ev_delay_preemption_s": 35.666666666666664,
+   "ev_delay_none_s": 229.33333333333334,
+   "cross_delay_preemption_s": 28.00323036543509,
+   "cross_delay_none_s": 25.57359176256814
+  },
+  {
+   "period": "midday",
+   "seed": 2,
+   "ev_delay_preemption_s": 1.0,
+   "ev_delay_none_s": 1.0,
+   "cross_delay_preemption_s": 26.12628661916073,
+   "cross_delay_none_s": 26.12628661916073
+  },
+  {
+   "period": "midday",
+   "seed": 3,
+   "ev_delay_preemption_s": 12.8,
+   "ev_delay_none_s": 108.4,
+   "cross_delay_preemption_s": 28.928426601784267,
+   "cross_delay_none_s": 26.478710462287104
+  },
+  {
+   "period": "midday",
+   "seed": 4,
+   "ev_delay_preemption_s": 40.0,
+   "ev_delay_none_s": 219.33333333333334,
+   "cross_delay_preemption_s": 27.53745541022592,
+   "cross_delay_none_s": 26.24633372968688
+  },
+  {
+   "period": "midday",
+   "seed": 5,
+   "ev_delay_preemption_s": 49.0,
+   "ev_delay_none_s": 343.0,
+   "cross_delay_preemption_s": 26.476514215080346,
+   "cross_delay_none_s": 26.206839719818706
+  },
+  {
+   "period": "midday",
+   "seed": 6,
+   "ev_delay_preemption_s": 12.428571428571429,
+   "ev_delay_none_s": 126.85714285714286,
+   "cross_delay_preemption_s": 27.40235387991223,
+   "cross_delay_none_s": 25.75384001595851
+  },
+  {
+   "period": "midday",
+   "seed": 7,
+   "ev_delay_preemption_s": 9.0,
+   "ev_delay_none_s": 32.5,
+   "cross_delay_preemption_s": 26.739693288189603,
+   "cross_delay_none_s": 26.254331806413067
+  },
+  {
+   "period": "midday",
+   "seed": 8,
+   "ev_delay_preemption_s": 54.5,
+   "ev_delay_none_s": 215.0,
+   "cross_delay_preemption_s": 27.20302849173142,
+   "cross_delay_none_s": 26.361227336122734
+  },
+  {
+   "period": "midday",
+   "seed": 9,
+   "ev_delay_preemption_s": 38.285714285714285,
+   "ev_delay_none_s": 179.57142857142858,
+   "cross_delay_preemption_s": 28.359016393442623,
+   "cross_delay_none_s": 26.145286885245902
+  },
+  {
+   "period": "midday",
+   "seed": 10,
+   "ev_delay_preemption_s": 28.8,
+   "ev_delay_none_s": 132.4,
+   "cross_delay_preemption_s": 27.68899917287014,
+   "cross_delay_none_s": 25.74379652605459
+  },
+  {
+   "period": "midday",
+   "seed": 11,
+   "ev_delay_preemption_s": 42.42857142857143,
+   "ev_delay_none_s": 202.71428571428572,
+   "cross_delay_preemption_s": 28.107900585976964,
+   "cross_delay_none_s": 26.169327136795314
+  },
+  {
+   "period": "midday",
+   "seed": 12,
+   "ev_delay_preemption_s": 1.0,
+   "ev_delay_none_s": 45.0,
+   "cross_delay_preemption_s": 26.7830226904376,
+   "cross_delay_none_s": 26.24493517017828
+  },
+  {
+   "period": "midday",
+   "seed": 13,
+   "ev_delay_preemption_s": 14.0,
+   "ev_delay_none_s": 120.25,
+   "cross_delay_preemption_s": 26.685967442818875,
+   "cross_delay_none_s": 26.051102410879867
+  },
+  {
+   "period": "midday",
+   "seed": 14,
+   "ev_delay_preemption_s": 58.0,
+   "ev_delay_none_s": 332.0,
+   "cross_delay_preemption_s": 25.860904522613065,
+   "cross_delay_none_s": 25.857286432160805
+  },
+  {
+   "period": "midday",
+   "seed": 15,
+   "ev_delay_preemption_s": 49.0,
+   "ev_delay_none_s": 328.5,
+   "cross_delay_preemption_s": 26.66532501509358,
+   "cross_delay_none_s": 25.950090561481183
+  },
+  {
+   "period": "midday",
+   "seed": 16,
+   "ev_delay_preemption_s": 37.0,
+   "ev_delay_none_s": 289.0,
+   "cross_delay_preemption_s": 26.900557991231565,
+   "cross_delay_none_s": 26.258469509764847
+  },
+  {
+   "period": "midday",
+   "seed": 17,
+   "ev_delay_preemption_s": 47.75,
+   "ev_delay_none_s": 246.5,
+   "cross_delay_preemption_s": 28.669442131557037,
+   "cross_delay_none_s": 26.619067443796837
+  },
+  {
+   "period": "midday",
+   "seed": 18,
+   "ev_delay_preemption_s": 15.6,
+   "ev_delay_none_s": 168.0,
+   "cross_delay_preemption_s": 27.044913863822806,
+   "cross_delay_none_s": 25.782608695652176
+  },
+  {
+   "period": "midday",
+   "seed": 19,
+   "ev_delay_preemption_s": 37.0,
+   "ev_delay_none_s": 189.0,
+   "cross_delay_preemption_s": 26.425047041605687,
+   "cross_delay_none_s": 25.270959648756012
+  },
+  {
+   "period": "midday",
+   "seed": 20,
+   "ev_delay_preemption_s": 4.6,
+   "ev_delay_none_s": 74.8,
+   "cross_delay_preemption_s": 27.729932779754844,
+   "cross_delay_none_s": 26.462633451957295
+  },
+  {
+   "period": "pm_peak",
+   "seed": 1,
+   "ev_delay_preemption_s": 65.0,
+   "ev_delay_none_s": 291.0,
+   "cross_delay_preemption_s": 32.92889842632332,
+   "cross_delay_none_s": 29.713590844062946
+  },
+  {
+   "period": "pm_peak",
+   "seed": 2,
+   "ev_delay_preemption_s": NaN,
+   "ev_delay_none_s": NaN,
+   "cross_delay_preemption_s": 30.714306421220467,
+   "cross_delay_none_s": 30.714306421220467
+  },
+  {
+   "period": "pm_peak",
+   "seed": 3,
+   "ev_delay_preemption_s": 48.625,
+   "ev_delay_none_s": 190.75,
+   "cross_delay_preemption_s": 39.2065404475043,
+   "cross_delay_none_s": 31.065261044176708
+  },
+  {
+   "period": "pm_peak",
+   "seed": 4,
+   "ev_delay_preemption_s": 26.0,
+   "ev_delay_none_s": 116.33333333333333,
+   "cross_delay_preemption_s": 33.72705035971223,
+   "cross_delay_none_s": 31.03726618705036
+  },
+  {
+   "period": "pm_peak",
+   "seed": 5,
+   "ev_delay_preemption_s": 77.66666666666667,
+   "ev_delay_none_s": 230.66666666666666,
+   "cross_delay_preemption_s": 31.235242803140448,
+   "cross_delay_none_s": 29.8601337598139
+  },
+  {
+   "period": "pm_peak",
+   "seed": 6,
+   "ev_delay_preemption_s": 41.42857142857143,
+   "ev_delay_none_s": 213.85714285714286,
+   "cross_delay_preemption_s": 37.6164984642387,
+   "cross_delay_none_s": 29.864121690800058
+  },
+  {
+   "period": "pm_peak",
+   "seed": 7,
+   "ev_delay_preemption_s": 28.5,
+   "ev_delay_none_s": 156.0,
+   "cross_delay_preemption_s": 39.66561784897025,
+   "cross_delay_none_s": 30.53575514874142
+  },
+  {
+   "period": "pm_peak",
+   "seed": 8,
+   "ev_delay_preemption_s": 24.444444444444443,
+   "ev_delay_none_s": 141.66666666666666,
+   "cross_delay_preemption_s": 40.62539774370842,
+   "cross_delay_none_s": 30.91784784495227
+  },
+  {
+   "period": "pm_peak",
+   "seed": 9,
+   "ev_delay_preemption_s": 66.0,
+   "ev_delay_none_s": 310.0,
+   "cross_delay_preemption_s": 30.638683977574505,
+   "cross_delay_none_s": 29.650486869282975
+  },
+  {
+   "period": "pm_peak",
+   "seed": 10,
+   "ev_delay_preemption_s": 39.0,
+   "ev_delay_none_s": 233.66666666666666,
+   "cross_delay_preemption_s": 31.717369259742142,
+   "cross_delay_none_s": 29.975807619875418
+  },
+  {
+   "period": "pm_peak",
+   "seed": 11,
+   "ev_delay_preemption_s": 42.666666666666664,
+   "ev_delay_none_s": 245.66666666666666,
+   "cross_delay_preemption_s": 35.43408314350797,
+   "cross_delay_none_s": 30.40746013667426
+  },
+  {
+   "period": "pm_peak",
+   "seed": 12,
+   "ev_delay_preemption_s": 42.2,
+   "ev_delay_none_s": 273.2,
+   "cross_delay_preemption_s": 33.266531616263926,
+   "cross_delay_none_s": 29.448849659962377
+  },
+  {
+   "period": "pm_peak",
+   "seed": 13,
+   "ev_delay_preemption_s": 56.75,
+   "ev_delay_none_s": 244.0,
+   "cross_delay_preemption_s": 34.949649549420684,
+   "cross_delay_none_s": 30.986268058932914
+  },
+  {
+   "period": "pm_peak",
+   "seed": 14,
+   "ev_delay_preemption_s": 11.0,
+   "ev_delay_none_s": 53.5,
+   "cross_delay_preemption_s": 31.900951557093425,
+   "cross_delay_none_s": 30.770617070357556
+  },
+  {
+   "period": "pm_peak",
+   "seed": 15,
+   "ev_delay_preemption_s": 13.75,
+   "ev_delay_none_s": 113.0,
+   "cross_delay_preemption_s": 34.26303822651698,
+   "cross_delay_none_s": 31.817109563734547
+  },
+  {
+   "period": "pm_peak",
+   "seed": 16,
+   "ev_delay_preemption_s": 38.333333333333336,
+   "ev_delay_none_s": 144.33333333333334,
+   "cross_delay_preemption_s": 32.01741257734926,
+   "cross_delay_none_s": 30.45977838537919
+  },
+  {
+   "period": "pm_peak",
+   "seed": 17,
+   "ev_delay_preemption_s": 38.166666666666664,
+   "ev_delay_none_s": 236.83333333333334,
+   "cross_delay_preemption_s": 33.39146891832873,
+   "cross_delay_none_s": 30.266268743630803
+  },
+  {
+   "period": "pm_peak",
+   "seed": 18,
+   "ev_delay_preemption_s": 50.75,
+   "ev_delay_none_s": 333.0,
+   "cross_delay_preemption_s": 36.1282991202346,
+   "cross_delay_none_s": 30.444721407624634
+  },
+  {
+   "period": "pm_peak",
+   "seed": 19,
+   "ev_delay_preemption_s": 26.333333333333332,
+   "ev_delay_none_s": 193.66666666666666,
+   "cross_delay_preemption_s": 34.03840023185046,
+   "cross_delay_none_s": 30.790754963048833
+  },
+  {
+   "period": "pm_peak",
+   "seed": 20,
+   "ev_delay_preemption_s": 22.666666666666668,
+   "ev_delay_none_s": 24.0,
+   "cross_delay_preemption_s": 31.489667949266067,
+   "cross_delay_none_s": 31.408009120706854
+  }
+ ],
+ "dwell_sensitivity": [
+  {
+   "dwell_sd_s": 7,
+   "strategy": "offsets_only",
+   "bus_time_saved_s": 63.34018237610344,
+   "ci95": 3.51782144948275
+  },
+  {
+   "dwell_sd_s": 7,
+   "strategy": "active",
+   "bus_time_saved_s": 30.625618811013556,
+   "ci95": 2.0289393123966293
+  },
+  {
+   "dwell_sd_s": 15,
+   "strategy": "offsets_only",
+   "bus_time_saved_s": 51.24447025197024,
+   "ci95": 3.7955554324874954
+  },
+  {
+   "dwell_sd_s": 15,
+   "strategy": "active",
+   "bus_time_saved_s": 29.349701044569468,
+   "ci95": 1.9503848733497517
+  },
+  {
+   "dwell_sd_s": 25,
+   "strategy": "offsets_only",
+   "bus_time_saved_s": 38.16004399109663,
+   "ci95": 3.9428113988831752
+  },
+  {
+   "dwell_sd_s": 25,
+   "strategy": "active",
+   "bus_time_saved_s": 31.601225631094053,
+   "ci95": 3.274687033433904
+  }
+ ],
+ "seeds": 20
+}

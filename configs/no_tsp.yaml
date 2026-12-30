@@ -1,0 +1,6 @@
+name: no_tsp
+label: "No TSP"
+progression: traffic        # offsets follow general-traffic speed in the peak direction
+main_green_shift_s: 0
+active: false
+preemption: true

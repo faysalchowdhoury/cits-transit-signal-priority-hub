@@ -1,0 +1,10 @@
+name: active_tsp
+label: "Active TSP"
+progression: traffic
+main_green_shift_s: 0
+active: true
+preemption: true
+max_extension_s: 10
+max_truncation_s: 10
+lockout_cycles: 1
+lateness_threshold_s: null  # null = every bus may request; a number = only buses that late

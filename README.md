@@ -1,173 +1,148 @@
-# cits-transit-signal-priority-hub
+# Connected ITS & Transit Signal Priority Hub
 
-**Connected-vehicle transit signal priority for a median BRT corridor.** J2735-shaped
-BSM/SRM/SSM messages flow through a pub/sub broker (simulated-time with radio latency and
-packet loss, or asyncio for live use) to roadside-unit logic that grants **green extension** and
-**early green** under side-street minimums, lockout and check-out. A two-hour bidirectional
-corridor study compares classic loop-detector TSP at four setbacks with connected TSP from
-0% to 97% packet loss.
+A Python simulator for coordinating transit signal priority (TSP), emergency preemption and
+school-hour pedestrian protection on a signalized arterial. It compares **No TSP**, **Passive TSP**
+and **Active TSP** (green extension and red truncation) on bus travel time, schedule adherence and
+cross-street delay.
 
-**Headline (10 seeds × 2 h, paired tests):**
+> All results are **simulated**. The corridor, volumes and timing are assumptions in
+> [`configs/base.yaml`](configs/base.yaml). The model has not been calibrated against field data or
+> checked against SUMO, Vissim or a controller in the loop.
 
-* **Bus signal delay:** connected TSP cut it **42%** (29.9 → 17.2 s/trip), against **14-24%** for loop detectors.
-* **Wasted priority:** loops waste most of what they grant. Buses used only **38-44%** of loop-triggered actions, against **83%** for connected TSP.
-* **Packet loss:** connected TSP kept a 38% benefit at **90% packet loss**.
-* **Side-street cost:** +13% side-street delay under connected TSP.
+## Main findings
 
----
+Eight signals, 2.8 km, 20 paired replications per case.
 
-## 1. Problem formulation
+1. **Active TSP cut bus signal delay by 19-25%** and corridor travel time by 21-36 s per trip
+   (4-7%). It added 1.5-7.7 s of delay per cross-street vehicle and slightly reduced main-street delay.
+2. **Offset retiming beat active TSP when dwell times were predictable.** Bus-speed offsets alone
+   saved 63 s per trip with no added cross-street delay (main street: +2.2 s per vehicle). The
+   advantage shrank to 38 s against 32 s for active TSP as dwell variability rose.
+3. **Taking split from the cross street was the expensive part of passive TSP.** Moving 5 s of green
+   saved only 15 s on its own and added 19 s per cross-street vehicle.
+4. **Green extension was cheap, red truncation bought more.** At a 15 s limit, extension saved 18 s
+   for +0.6 s of cross-street delay; truncation saved 39 s for +9.8 s; both together saved 62 s for +7.5 s.
+5. **Faster buses ran early.** Against the No-TSP timetable, on-time performance *fell*. A TSP
+   deployment needs its schedule rewritten to bank the time saved.
 
-TSP is cheap to switch on and easy to get wrong. A check-in loop at a fixed setback assumes the bus
-reaches the stop line at a design speed. A **near-side BRT station inside the detection zone**
-breaks that assumption: the bus is detected, then dwells for 20 s, and the green it earned is spent on an
-empty bus lane. Connected vehicles (V2I) let the on-board unit send continuous ETA updates and cancel
-once it clears, but they introduce a radio channel that drops packets.
+![Architecture: vehicle OBU, roadside unit, signal controller and TMC](assets/fig1_tsp_architecture_flow.png)
 
-| Bar | Here |
-|---|---|
-| **Traffic engineering** | In-cycle TSP (extension and early green from the side-street split, side minimum 15 s, one action per cycle, check-out), near/far-side stations, setback sensitivity, side-street and general-traffic delay under the *realised* timing |
-| **Data / experimentation** | 10 seeds with common random numbers (same buses, dwells and traffic across strategies), paired t-tests, loss sweep up to the failure point |
-| **Systems** | Binary J2735-style codec, event-driven broker with two backends (deterministic simulated-time channel model, asyncio drop-oldest queues), FastAPI ingest, throughput and latency benchmark |
+![Bus travel time and signal delay by strategy and hour](assets/fig2_transit_delay_comparison.png)
 
-> **Scope note.** The message layouts use J2735 data elements and units (DE_Speed 0.02 m/s,
-> DE_Heading 0.0125°, 1e-7° lat/lon, DSRCmsgID 20/29/30), packed with `struct`, **not** ASN.1 UPER,
-> so they are J2735-shaped rather than interoperable with field RSUs. The corridor is synthetic.
+![Pareto trade-off between bus time saved and cross-street delay](assets/fig3_sidestreet_tradeoff.png)
 
----
+## Scenarios
 
-## 2. Architecture
+| | No TSP | Passive TSP | Active TSP |
+|---|---|---|---|
+| Offsets | general-traffic progression | bus progression (speed + mean dwell) | general-traffic progression |
+| Main / cross green (s) | 55 / 35 | 60 / 30 | 55 / 35 |
+| Priority requests | none | none | extension and truncation, up to 10 s each |
+| Emergency preemption | on | on | on |
 
-```mermaid
-flowchart LR
-    subgraph Bus["Bus OBU (per vehicle)"]
-        K["kinematics + dwell"] --> B["BSM 10 Hz"]
-        K --> S["SRM every 1 s<br/>ETA from own state<br/>none while doors open"]
-        K --> X["SRM cancel at stop line"]
-    end
-    B --> BR
-    S --> BR
-    X --> BR
-    BR{{"Broker<br/>SimBroker: latency + jitter + loss (seeded)<br/>AsyncBroker: bounded queues, drop-oldest"}}
-    BR -->|"srm/k"| R["RSU k<br/>TSPController"]
-    BR -->|"bsm/k"| R
-    L["Loop detectors<br/>check-in at setback, check-out at stop line"] --> R
-    R --> SIG["Signal timing per cycle<br/>(ext_k, early_k)"]
-    SIG --> Q["Vertical-queue delay<br/>side street + general traffic"]
-    SIG --> K
-    API["FastAPI /v1/v2x (binary frames)"] --> BR
-```
+## Results by hour
 
-The RSU also listens to BSMs and **checks out implicitly** once a bus's reported position is past the stop
-line. That covers lost cancel messages, so an extension never runs its full length for a bus that has
-already gone.
-
----
-
-## 3. Methodology
-
-### 3.1 In-cycle priority (no transition, no lost coordination)
-For cycle $k$ with arterial green $G_a$, the arterial green runs over
-$[\,kC-\text{early}_{k-1},\; kC+G_a+\text{ext}_k)$. Priority time always comes out of the same cycle's side
-split, so the cycle and offset are untouched:
-
-$$\text{ext}_k \le \min\big(\text{ext}_{max},\; G_s - G_{s,min}\big),\qquad
-\text{early}_k \le \min\big(\text{early}_{max},\; G_s - G_{s,min}\big)$$
-
-A request with predicted arrival $T$ (plus a 1-s buffer) gets an **extension** if the arterial green is
-running and $T$ falls within reach, an **early green** if $T$ falls before the next arterial start, and
-nothing if it already arrives on green. At most one action is granted per cycle, owned by one request;
-updates from the same request may lengthen it, and **check-out** ends a running extension immediately.
-
-### 3.2 Detection
-* **Loop**: one request when the bus crosses the setback, ETA = setback / 13 m/s; check-out loop at the stop line.
-* **Connected**: SRM every 1 s within 300 m of the next signal, ETA from current speed with acceleration to
-  cruise. No request while a near-side stop is still ahead or doors are open. A cancel SRM is sent at the stop line.
-* **Channel**: 50 ms latency + exponential jitter (10 ms mean), independent loss $p$.
-
-### 3.3 Corridor and measures
-1.8 km, 4 signals (C = 100 s, arterial green 52 s, side minimum 15 s, max extension and early green 10 s
-each), alternating **near-side** (40 m) and **far-side** (35 m) median stations, 12 buses/h each way,
-dwell $\mathcal N(20, 8)$ s, cruise $\mathcal N(13, 1.2)$ m/s. Bus signal delay = time at < 1 m/s within 80 m
-of a stop line, excluding dwell. Side-street (450 vph) and arterial general-traffic (1,100 vph, 2 lanes)
-delay come from vertical queues served by the realised green windows (2 s start-up loss, 2 s of yellow used).
-
----
-
-## 4. Results ([`results/brt_corridor/RESULTS.md`](results/brt_corridor/RESULTS.md))
-
-| Strategy | Bus signal delay / trip | Bus travel time | Travel-time SD | Actions used by the bus | Side-street delay | Arterial GP delay |
+| Hour | Strategy | Bus travel time (s) | Cross delay (s/veh) | Main delay (s/veh) | Person delay (h) | Early / on time / late (%) |
 |---|---|---|---|---|---|---|
-| No TSP | 29.9 ± 2.6 s | 309.6 s | 31.8 s | - | 29.1 s | 17.0 s |
-| Loop, 75 m | 22.8 (−24%) | 301.4 (−3%) | 29.7 s | 44% | 33.5 (+15%) | 15.5 s |
-| Loop, 150 m | 23.9 (−20%) | 301.8 (−3%) | 30.2 s | 38% | 33.1 (+14%) | 15.6 s |
-| Loop, 250 m | 25.6 (−15%) | 304.7 (−2%) | 30.7 s | 40% | 33.3 (+15%) | 15.5 s |
-| Loop, 350 m | 25.7 (−14%) | 303.6 (−2%) | 30.7 s | 39% | 33.4 (+15%) | 15.5 s |
-| **Connected, 0% loss** | **17.2 (−42%)** | **296.6 (−4%)** | **26.0 s** | **83%** | 32.9 (+13%) | 15.5 s |
-| Connected, 30% loss | 17.2 (−42%) | 296.6 (−4%) | 26.0 s | 83% | 32.9 (+13%) | 15.6 s |
-| Connected, 90% loss | 18.7 (−38%) | 298.0 (−4%) | 26.9 s | 82% | 32.4 (+12%) | 15.8 s |
-| Connected, 97% loss | 22.5 (−25%) | 302.9 (−2%) | 30.2 s | 87% | 31.0 (+7%) | 16.2 s |
+| AM peak | No TSP | 488 | 31.3 | 10.3 | 156 | 14 / 85 / 1 |
+| | Passive | 429 | 50.1 | 11.6 | 197 | 52 / 48 / 0 |
+| | Active | 467 | 34.7 | 9.7 | 157 | 25 / 75 / 0 |
+| Midday | No TSP | 489 | 27.3 | 14.9 | 130 | 14 / 85 / 1 |
+| | Passive | 402 | 32.5 | 14.1 | 126 | 68 / 32 / 0 |
+| | Active | 453 | 28.8 | 13.7 | 124 | 30 / 70 / 0 |
+| PM peak | No TSP | 485 | 34.2 | 13.1 | 192 | 14 / 83 / 2 |
+| | Passive | 404 | 66.8 | 14.2 | 265 | 65 / 35 / 0 |
+| | Active | 451 | 41.9 | 11.8 | 197 | 33 / 66 / 0 |
 
-Every bus-delay and side-street change vs. No TSP is significant at p < 0.05 (paired, 10 seeds).
+"On time" means reaching the corridor exit between 60 s early and 120 s late against a timetable
+set to the mean No-TSP running time. This window is a choice made for this study, not an agency
+standard. The spread of schedule deviation (48-58 s) changed little under any strategy, because
+entry lateness upstream of the corridor dominates it. Confidence intervals are in
+[`results/summary.csv`](results/summary.csv).
 
-![TSP strategies](results/brt_corridor/figures/tsp_strategies.png)
+Person delay counts 35 riders per bus and 1.3 per car. Under active TSP it fell at midday and was
+level or slightly higher in the peaks, so priority was not automatically a person-delay win.
 
-**Engineering reading.**
+### Dwell-time sensitivity (bus seconds saved per trip)
 
-* **Setback sensitivity is real but secondary.** Shorter loops did better (−24% at 75 m, −14% at 350 m)
-  because a long setback triggers before the near-side station, so the bus then dwells through its own extension.
-  At every setback, loops wasted 56-62% of what they granted.
-* **The value of V2I is the ETA, not the radio.** Connected TSP issues about the same number of actions as
-  loops (85 vs 77-84 per run) but places them where the bus will actually be: 83% are used. It also
-  reduces travel-time variability (SD 31.8 → 26.0 s), which riders feel more than the mean.
-* **Redundancy makes the channel a non-issue up to about 90% loss.** A bus sends about 20 SRMs on approach;
-  one getting through is enough. At 97% loss, requests arrive late or never (41 actions vs 85), and the benefit
-  falls to −25%. Repeat rate × horizon is the design lever.
-* **The side street pays.** +12-15% delay (29 → 33 s/veh, still LOS C) under every working strategy, and arterial
-  general traffic gains slightly (17.0 → 15.5 s) because priority time goes to the arterial phase. Wasted loop
-  priority costs the side street just as much as useful priority.
+| Dwell standard deviation | Offset retiming only | Active TSP |
+|---|---|---|
+| 7 s | 63 | 31 |
+| 15 s | 51 | 29 |
+| 25 s | 38 | 32 |
 
-### Systems performance
+Offsets are tuned to the peak direction; results are averaged over both directions.
 
-| Benchmark | Result |
-|---|---|
-| AsyncBroker fan-out, 200k BSMs × 4 subscribers (publish + decode) | **259k deliveries/s**, p50 1.96 ms, p99 5.2 ms queueing latency |
-| SimBroker messages per 2-h connected run | about 65k published |
-| Full study (9 strategies × 10 seeds × 2 h) | a few minutes on 2 worker processes |
+### Conditional priority and lockout
 
----
+* Granting only buses at least 30 s late saved 30 s for +3.8 s of cross delay (15 s limit). That is
+  about the same exchange rate as unconditional priority with a 10 s limit, not a better one.
+* Removing the one-cycle lockout at a 15 s limit saved 77 s for +11.1 s.
 
-## 5. Repository layout
+### Emergency preemption
 
-```
-src/tsp_hub/
-  messages/j2735.py    BSM / SRM / SSM codec (J2735 units, struct-packed)
-  broker/bus.py        SimBroker (seeded channel model) + AsyncBroker (asyncio, drop-oldest)
-  signal/controller.py in-cycle TSP controller (extension, early green, lockout, check-out)
-  sim/corridor.py      buses, stations, loops, OBU/RSU messaging, realised-timing traffic delay
-  services/            study + report
-  api/app.py           FastAPI ingest of binary frames + RSU status
-  cli.py               study | simulate | bench-broker | serve
-configs/corridor.yaml, results/brt_corridor/, tests/ (9 tests)
-```
+| Hour | Emergency signal delay, preemption on / off (s per emergency vehicle trip) | Cross delay, on / off (s/veh) |
+|---|---|---|
+| AM peak | 15 / 130 | 31.3 / 29.4 |
+| Midday | 29 / 179 | 27.3 / 26.1 |
+| PM peak | 40 / 197 | 34.2 / 30.5 |
 
-## 6. Reproduce
+## How it maps to ITS controllers
+
+| Step | Field system | In this simulator |
+|---|---|---|
+| Vehicle reports and asks | OBU sends J2735 BSM and SRM | a `Request` every second within 300 m (500 m for emergency), 90% delivery |
+| Roadside estimates arrival | RSU holds MAP and SPaT, returns SSM | ETA with 2 s noise plus queue clearance time |
+| Controller decides | NTCIP 1211 priority objects and controller firmware (for example MAXTIME) | `Controller` in [`controller.py`](src/tsp_sim/controller.py) |
+| Center monitors | TMC / ATMS over NTCIP | counts of extensions, truncations and preemptions per run |
+
+The simulator implements the **decision logic**, not the protocols. It does not encode J2735 or
+speak NTCIP, and has not been tested with any vendor's controller.
+
+Controller rules:
+
+* Priority borrows time from the next phase inside the same background cycle, so coordination
+  recovers without a transition plan.
+* Cross-street minimum green is 20 s. In school hours at the two school-zone signals it is 30 s,
+  which caps extension and truncation there at 5 s, and speeds drop to 20 mph.
+* One priority grant per cycle, then one cycle of lockout. An extension ends when the bus clears.
+* Emergency preemption overrides priority and lockout.
+
+## Model and limitations
+
+* One-second point-queue model: no lane changing, spillback, turn phases or pedestrian actuation.
+* Two phases per signal; left turns are not modelled separately.
+* Fixed-time background plan, with volumes and splits that were not optimized. A tuned baseline
+  could change the size of every benefit.
+* Buses share the through queue and have far-side stops at four of the eight signals.
+* Radio losses are independent between messages; real losses arrive in bursts.
+
+## Reproduce
+
+Python 3.10 or newer.
 
 ```bash
-python -m venv .venv && .venv/Scripts/activate
-pip install -r requirements.txt && pip install --no-deps -e .
-pytest
-tsp-hub study --workers 2
-tsp-hub bench-broker --messages 200000 --subscribers 4
-tsp-hub serve --port 8000
+python -m venv .venv
+.venv\Scripts\activate          # Linux/macOS: source .venv/bin/activate
+pip install -r requirements.txt
+python -m pytest
+python run_study.py             # rewrites results/ and assets/ (a few minutes)
+python run_study.py --seeds 3   # quicker, noisier
 ```
 
-## 7. Limitations
+Seeds are fixed and all random demand is drawn before any signal decision, so scenarios are
+compared on identical vehicles. Figures use Times New Roman; systems without it substitute another font.
 
-* Buses run in an exclusive median lane: no general-traffic queue interaction or left-turn conflicts with the busway.
-* Fixed-time base timing; no conditional priority (e.g. only for late buses), which agencies often use to limit side-street cost.
-* Independent packet loss; real channels lose packets in bursts (Gilbert-Elliott), which would reduce the effective redundancy.
+## Layout
+
+```
+configs/        corridor and the three scenarios
+src/tsp_sim/    controller, demand, corridor model, study, figures
+tests/          controller and simulation tests
+results/        CSV and JSON output
+assets/         figures (300 DPI)
+```
 
 ## License
 
-MIT
+MIT. See [LICENSE](LICENSE).

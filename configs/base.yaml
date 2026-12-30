@@ -1,0 +1,49 @@
+# Eight-signal arterial, two-way. Every number here is an assumption, not a field measurement.
+corridor:
+  signal_x_m: [0, 400, 750, 1200, 1600, 1950, 2400, 2800]
+  stops_after: [0, 2, 4, 6]        # far-side bus stops (signal index, both directions)
+  school_signals: [3, 4]
+  approach_m: 300                  # entry distance upstream of the first signal
+  car_speed_mps: 13.4              # 30 mph
+  bus_speed_mps: 11.5
+  school_speed_mps: 8.9            # 20 mph
+signal:
+  cycle_s: 100
+  main_green_s: 55
+  cross_green_s: 35
+  clearance_s: 5                   # yellow + all-red
+  main_min_green_s: 15
+  cross_min_green_s: 20            # pedestrian walk + clearance
+  school_cross_min_green_s: 30     # longer pedestrian interval in school hours
+  preempt_min_green_s: 10
+traffic:
+  main_sat_vph: 3600               # two lanes
+  cross_sat_vph: 1800              # one lane
+  cross_volume_scale: [1.0, 0.9, 1.25, 1.0, 0.9, 1.0, 1.25, 0.9]
+  through_fraction: 0.85
+  startup_lost_s: 2
+  yellow_used_s: 3
+transit:
+  dwell_mean_s: 20
+  dwell_sd_s: 7
+  entry_noise_sd_s: 45
+  stop_penalty_s: 6                # braking + acceleration when a bus has to stop
+  occupancy: 35
+  car_occupancy: 1.3
+v2x:
+  range_m: 300
+  emergency_range_m: 500
+  packet_delivery: 0.9
+  eta_noise_sd_s: 2.0
+emergency:
+  per_hour: 4
+  speed_mps: 15.6
+periods:
+  am_peak: {label: "AM peak (07-08)", eb_vph: 1250, wb_vph: 750, cross_vph: 400, headway_s: 360, peak_direction: EB, school_active: true}
+  midday:  {label: "Midday (12-13)",  eb_vph: 750,  wb_vph: 750, cross_vph: 300, headway_s: 600, peak_direction: EB, school_active: false}
+  pm_peak: {label: "PM peak (17-18)", eb_vph: 800,  wb_vph: 1300, cross_vph: 420, headway_s: 360, peak_direction: WB, school_active: false}
+simulation:
+  warmup_s: 900
+  measure_s: 3600
+  cooldown_s: 900
+  seeds: 20
